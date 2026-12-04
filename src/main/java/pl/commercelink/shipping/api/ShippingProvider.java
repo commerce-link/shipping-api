@@ -75,8 +75,18 @@ public interface ShippingProvider {
     }
 
     /**
+     * True when the carrier of all given packages takes a pickup order without a window and sets the time itself
+     * (Furgonetka: InPost), so {@link #pickupWindows} offers none for them. Such a pickup is ordered with a null
+     * window. Callers ask only after the windows came back empty.
+     */
+    default boolean ordersPickupWithoutWindow(List<String> externalIds, ShipmentAddress pickup) {
+        return false;
+    }
+
+    /**
      * Orders one courier pickup for all given packages in the window, under a command id chosen by the caller. Usually
-     * PENDING: the result is read with {@link #checkPickupOrder}.
+     * PENDING: the result is read with {@link #checkPickupOrder}. The window is null only for packages the provider
+     * answered {@link #ordersPickupWithoutWindow} for.
      * <p>
      * Throws {@link ShippingException} only when no courier was booked: with the HTTP 4xx cause when the provider
      * refused the pickup, without a cause for a check before sending. After a 5xx, a timeout or an unreadable answer a

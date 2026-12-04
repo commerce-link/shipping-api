@@ -29,6 +29,10 @@ Extend it in the adapter's tests and implement the hooks:
 - `failCreation(commandId)` (optional) - makes the fake fail it and returns the provider's answer; without it the
   FAILED check is skipped.
 
+## 0.7.0
+
+Adds `ShippingProvider.ordersPickupWithoutWindow`: a provider answers `true` for packages whose carrier offers no pickup windows and sets the time itself (Furgonetka: InPost), and `orderPickup` then takes a `null` window for them. The default is `false`, so adapters built against 0.6.0 never get a `null` window. `PickupOrder.bookedWindow` carries the window the carrier set for such a pickup, when the provider knows it; the constructor and factories of 0.6.0 stay and leave it `null`.
+
 ## 0.6.0
 
 Adds `ShippingProvider.supportsShipmentProposals`/`proposeShipment` (order-bound integrations such as Wysyłam z Allegro answer with a `ShipmentProposal`, an unavailable one carrying the reason), pickup variants taking the pickup address (by default they delegate to the variants without it), `supportsTrackingPolling`, `ShipmentRequest.orderReference`, `ShipmentParcelResult.cancellable` and `ShippingException.providerMessages`. All additions are binary compatible with adapters built against 0.5.0, and the contract test skips the new checks unless the adapter supplies the matching sample (`sampleOrderReference`, `unsupportedOrderReference`, `samplePickupAddress`, `sampleTrackedExternalId`).
