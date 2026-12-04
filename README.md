@@ -31,7 +31,7 @@ Extend it in the adapter's tests and implement the hooks:
 
 ## 0.7.0
 
-Adds `ShippingProvider.ordersPickupWithoutWindow`: a provider answers `true` for packages whose carrier offers no pickup windows and sets the time itself (Furgonetka: InPost), and `orderPickup` then takes a `null` window for them. The default is `false`, so adapters built against 0.6.0 never get a `null` window.
+Adds `ShippingProvider.ordersPickupWithoutWindow`: a provider answers `true` for packages whose carrier offers no pickup windows and sets the time itself (Furgonetka: InPost), and `orderPickup` then takes a `null` window for them. The default is `false`, so adapters built against 0.6.0 never get a `null` window. `PickupOrder.bookedWindow` carries the window the carrier set for such a pickup, when the provider knows it; the constructor and factories of 0.6.0 stay and leave it `null`.
 
 ## 0.6.0
 
