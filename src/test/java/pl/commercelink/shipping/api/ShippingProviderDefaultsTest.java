@@ -101,6 +101,7 @@ class ShippingProviderDefaultsTest {
         // when / then
         assertFalse(provider.supportsShipmentProposals());
         assertFalse(provider.supportsTrackingPolling());
+        assertFalse(provider.ordersPickupWithoutWindow(List.of("1"), PICKUP));
         assertThrows(UnsupportedOperationException.class,
                 () -> provider.proposeShipment(new OrderReference("Allegro", "x", "1")));
     }
